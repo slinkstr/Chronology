@@ -53,6 +53,12 @@
             </Menu>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center"
                         Spacing="4" Margin="0,0,4,0">
+                <HyperlinkButton Content="{Binding AvailableUpdate.Version, StringFormat='Update available: v{0}'}"
+                                 NavigateUri="{Binding AvailableUpdate.ReleaseUri}"
+                                 IsVisible="{Binding AvailableUpdate, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                 ToolTip.Tip="Open the release page"
+                                 Padding="4,0"
+                                 VerticalAlignment="Center" />
                 <Panel Background="Transparent" ToolTip.Tip="Previous activity (Alt+Left)">
                     <Button Classes="compact"
                             Content="&#x2190;"

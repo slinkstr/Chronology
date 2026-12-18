@@ -60,6 +60,7 @@ Time   Project                Activity Description (2026-10-30)
 | Key                           | Type                                                                                     | Default     | Notes                                                                    |
 | ----------------------------- | ---------------------------------------------------------------------------------------- | ----------- | ------------------------------------------------------------------------ |
 | `version`                     | int                                                                                      | `1`         | Config schema version, do not edit.                                      |
+| `checkForUpdates`             | bool                                                                                     | `true`      | Check GitHub for a newer release at startup.                             |
 | `reminder.enabled`            | bool                                                                                     | `false`     | Plays audio alert when application has been idle for the specified time. |
 | `reminder.count`              | int                                                                                      | `1`         | Must be > 0.                                                             |
 | `reminder.intervalMinutes`    | double                                                                                   | `30`        | Must be > 0.                                                             |

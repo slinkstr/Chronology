@@ -209,8 +209,9 @@ public class ConfigTests : IDisposable
         using var document = JsonDocument.Parse(File.ReadAllText(ConfigPath));
         var root = document.RootElement;
 
-        Assert.Equal(["reminder", "store", "version", "weeklySum"], root.EnumerateObject().Select(p => p.Name).Order());
+        Assert.Equal(["checkForUpdates", "reminder", "store", "version", "weeklySum"], root.EnumerateObject().Select(p => p.Name).Order());
         Assert.Equal(1, root.GetProperty("version").GetInt32());
+        Assert.True(root.GetProperty("checkForUpdates").GetBoolean());
 
         var store = root.GetProperty("store");
         Assert.Equal(["dataDirectory", "type"], store.EnumerateObject().Select(p => p.Name).Order());

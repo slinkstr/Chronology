@@ -19,11 +19,12 @@ public sealed class Config
 
     public static string FilePath => Path.Combine(Directory.GetCurrentDirectory(), FileName);
 
-    public int             Version  { get; set; } = CurrentVersion;
+    public int             Version         { get; set; } = CurrentVersion;
+    public bool            CheckForUpdates { get; set; } = true;
     [JsonConverter(typeof(TimeLogStoreJsonConverter))]
-    public ITimeLogStore   Store    { get; set; } = new PlaintextTimeLogStore();
-    public ConfigReminder  Reminder { get; set; } = new();
-    public ConfigWeeklySum WeeklySum { get; set; } = new();
+    public ITimeLogStore   Store           { get; set; } = new PlaintextTimeLogStore();
+    public ConfigReminder  Reminder        { get; set; } = new();
+    public ConfigWeeklySum WeeklySum       { get; set; } = new();
 
     public static Config Load()
     {

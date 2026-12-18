@@ -15,7 +15,7 @@ public class WeeklySumTests
     {
         var store = new FakeTimeLogStore();
         store.Save(new DateOnly(2026, 8, 30), [Entry(8)]);
-        store.Save(Friday,                    [Entry(6)]);
+        store.Save(Friday                   , [Entry(6)]);
         var sum = new WeeklySum(store, () => Friday, DayOfWeek.Sunday);
         Assert.Equal(TimeSpan.FromHours(14), sum.Compute());
     }

@@ -19,6 +19,7 @@ public partial class MainViewModel : ViewModelBase
     private int                      _activityCursor = -1;
     private ActivityHistory?         _activityHistory;
     private TimeSpan                 _accumulatedClock;
+    private bool                     _checkForUpdates;
     private DateOnly                 _currentDate;
     private bool                     _isNavigating;
     private bool                     _isTimeFieldFocused;
@@ -36,6 +37,9 @@ public partial class MainViewModel : ViewModelBase
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(LogCommand))]
     private string _activity = "";
+
+    [ObservableProperty]
+    private AvailableUpdate? _availableUpdate;
 
     [ObservableProperty]
     private bool _canGoBack;
@@ -106,6 +110,16 @@ public partial class MainViewModel : ViewModelBase
         : this(config.Store, new AppStateStore(Directory.GetCurrentDirectory()), null, () => DateTime.Now,
             alertSound, config.Reminder, config.WeeklySum)
     {
+        _checkForUpdates = config.CheckForUpdates;
+    }
+
+    public async Task CheckForUpdatesAsync()
+    {
+        if (!_checkForUpdates)
+        {
+            return;
+        }
+        AvailableUpdate = await UpdateChecker.FindAvailableUpdateAsync(CancellationToken.None);
     }
 
     public void FlushPendingErrors()
@@ -670,11 +684,12 @@ public partial class MainViewModel : ViewModelBase
             return;
         }
 
-        _store = config.Store;
-        _reminder = config.Reminder;
+        _store           = config.Store;
+        _reminder        = config.Reminder;
         _weeklySumConfig = config.WeeklySum;
+        _checkForUpdates = config.CheckForUpdates;
         _activityHistory = new ActivityHistory(_store, () => DateOnly.FromDateTime(_now()));
-        _weeklySum = new WeeklySum(_store, () => DateOnly.FromDateTime(_now()), _weeklySumConfig.WeekStart);
+        _weeklySum       = new WeeklySum(_store, () => DateOnly.FromDateTime(_now()), _weeklySumConfig.WeekStart);
 
         WeeklySumVisible = _weeklySumConfig.Enabled;
 

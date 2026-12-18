@@ -13,6 +13,7 @@ internal static class ConfigDocGenerator
     private static readonly Dictionary<string, string> Notes = new()
     {
         ["version"]                  = "Config schema version, do not edit.",
+        ["checkForUpdates"]          = "Check GitHub for a newer release at startup.",
         ["reminder.enabled"]         = "Plays audio alert when application has been idle for the specified time.",
         ["reminder.intervalMinutes"] = "Must be > 0.",
         ["reminder.count"]           = "Must be > 0.",

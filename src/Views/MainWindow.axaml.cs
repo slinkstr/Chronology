@@ -37,6 +37,7 @@ public partial class MainWindow : Window
         {
             vm.ErrorOccurred += OnErrorOccurred;
             vm.FlushPendingErrors();
+            _ = vm.CheckForUpdatesAsync();
         }
 
         Dispatcher.UIThread.Post(() =>
