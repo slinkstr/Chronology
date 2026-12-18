@@ -20,6 +20,7 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        ActivityField.TextFilter = (search, item) => item?.StartsWith(search ?? "", StringComparison.CurrentCultureIgnoreCase) == true;
         Loaded += OnLoaded;
         Closed += OnClosed;
         Activated += OnActivated;
